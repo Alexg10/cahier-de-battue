@@ -1,5 +1,6 @@
 import { TreePine } from "lucide-react";
 import Link from "next/link";
+import { ManageCookiesButton } from "@/features/analytics/manage-cookies-button";
 import { cn } from "@/lib/utils";
 import { barlow, barlowCondensed } from "./fonts";
 import { LEGAL } from "./legal";
@@ -77,12 +78,16 @@ function SiteHeader() {
         <div className="flex items-center gap-2.5">
           <Link
             href="/connexion"
+            data-cta="connexion"
+            data-cta-emplacement="en-tete"
             className="inline-flex min-h-11 items-center px-3.5 font-semibold hover:text-primary"
           >
             Se connecter
           </Link>
           <Link
             href="/inscription"
+            data-cta="inscription"
+            data-cta-emplacement="en-tete"
             className={cn(ctaBlaze, "min-h-11 rounded-[10px] px-[18px]")}
           >
             Créer mon cahier
@@ -119,6 +124,8 @@ function SiteFooter() {
             </Link>
             <Link
               href="/modele-carnet-de-battue"
+              data-cta="modele-carnet"
+              data-cta-emplacement="pied-de-page"
               className="hover:text-foreground"
             >
               Modèle de carnet
@@ -129,9 +136,15 @@ function SiteFooter() {
             <Link href="/confidentialite" className="hover:text-foreground">
               Confidentialité
             </Link>
-            <a href={`mailto:${LEGAL.email}`} className="hover:text-foreground">
+            <a
+              href={`mailto:${LEGAL.email}`}
+              data-cta="contact"
+              data-cta-emplacement="pied-de-page"
+              className="hover:text-foreground"
+            >
               Contact
             </a>
+            <ManageCookiesButton className="hover:text-foreground" />
           </div>
         </div>
         <p className="max-w-[760px] text-sm">

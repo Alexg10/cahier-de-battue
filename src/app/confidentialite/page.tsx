@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ManageCookiesButton } from "@/features/analytics/manage-cookies-button";
 import { A, ContentPage, Liste, P, Section } from "@/features/vitrine/content";
 import { LEGAL } from "@/features/vitrine/legal";
 import { VitrineShell } from "@/features/vitrine/site-chrome";
@@ -103,9 +104,10 @@ export default function ConfidentialitePage() {
 
         <Section titre="Cookies et mesure d'audience">
           <P>
-            {SITE_NAME} n&apos;utilise qu&apos;un cookie strictement nécessaire
-            : celui qui maintient votre session de connexion. Aucun cookie
-            publicitaire n&apos;est utilisé.
+            {SITE_NAME} utilise un cookie strictement nécessaire, qui maintient
+            votre session de connexion, et, seulement si vous l&apos;acceptez,
+            les cookies de mesure d&apos;audience de Google Analytics. Aucun
+            cookie publicitaire n&apos;est utilisé.
           </P>
           <P>
             Pour savoir quelles pages sont consultées, le site utilise Vercel
@@ -115,6 +117,18 @@ export default function ConfidentialitePage() {
             visiteurs ne sont pas identifiés ni suivis d&apos;un site à
             l&apos;autre, et aucune donnée saisie dans les cahiers n&apos;est
             transmise. Aucun consentement n&apos;est donc demandé.
+          </P>
+          <P>
+            Si vous cliquez sur « Accepter » dans le bandeau, le site utilise
+            aussi Google Analytics (Google Ireland Ltd) pour mesurer la
+            fréquentation et les clics sur les boutons (inscription,
+            connexion…). Google dépose des cookies « _ga » d&apos;une durée de
+            13 mois au plus et reçoit l&apos;adresse IP tronquée, les pages
+            vues, le type d&apos;appareil et le navigateur ; ces données peuvent
+            être transférées aux États-Unis, dans le cadre du Data Privacy
+            Framework. Sans votre accord, Google Analytics n&apos;est pas
+            chargé. Votre choix est conservé 13 mois et vous pouvez le modifier
+            à tout moment : <ManageCookiesButton className="font-semibold text-primary underline" />.
           </P>
         </Section>
 

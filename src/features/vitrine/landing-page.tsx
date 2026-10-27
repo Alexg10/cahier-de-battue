@@ -257,12 +257,19 @@ export function LandingPage() {
               fonctionne même sans réseau, au fond des bois.
             </p>
             <div className="flex flex-wrap gap-3">
-              <Link href="/inscription" className={cn(ctaBlaze, "min-h-14 px-[26px] text-lg")}>
+              <Link
+                href="/inscription"
+                data-cta="inscription"
+                data-cta-emplacement="hero"
+                className={cn(ctaBlaze, "min-h-14 px-[26px] text-lg")}
+              >
                 Créer mon cahier gratuitement
                 <ArrowRight className="size-5" aria-hidden="true" />
               </Link>
               <a
                 href="#jour-j"
+                data-cta="journee-type"
+                data-cta-emplacement="hero"
                 className="inline-flex min-h-14 items-center rounded-xl border border-input bg-card px-6 text-lg font-semibold hover:bg-muted"
               >
                 Voir une journée type
@@ -584,13 +591,23 @@ export function LandingPage() {
                 placeholder="votre@email.fr"
                 className="h-14 min-w-0 flex-[1_1_260px] rounded-xl border-0 bg-card px-[18px] text-[17px] text-foreground outline-none placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-blaze"
               />
-              <button type="submit" className={cn(ctaBlaze, "h-14 cursor-pointer px-[26px] text-[17px]")}>
+              <button
+                type="submit"
+                data-cta="inscription"
+                data-cta-emplacement="bas-de-page"
+                className={cn(ctaBlaze, "h-14 cursor-pointer px-[26px] text-[17px]")}
+              >
                 Créer mon cahier gratuit
               </button>
             </form>
             <p className="text-[15px] text-primary-soft">
               Déjà inscrit&nbsp;?{" "}
-              <Link href="/connexion" className="font-semibold text-white underline underline-offset-2">
+              <Link
+                href="/connexion"
+                data-cta="connexion"
+                data-cta-emplacement="bas-de-page"
+                className="font-semibold text-white underline underline-offset-2"
+              >
                 Se connecter
               </Link>
             </p>

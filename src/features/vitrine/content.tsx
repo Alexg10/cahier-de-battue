@@ -181,7 +181,12 @@ export function AppelInscription() {
       <p className="text-primary-soft">
         Gratuit, sans carte bancaire, prêt pour votre prochaine battue.
       </p>
-      <Link href="/inscription" className={cn(ctaBlaze, "min-h-12 px-6")}>
+      <Link
+        href="/inscription"
+        data-cta="inscription"
+        data-cta-emplacement="fin-de-contenu"
+        className={cn(ctaBlaze, "min-h-12 px-6")}
+      >
         Créer mon cahier gratuitement
         <ArrowRight className="size-5" aria-hidden="true" />
       </Link>

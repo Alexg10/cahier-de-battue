@@ -1,6 +1,7 @@
 import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
 import { ServiceWorkerRegister } from "@/components/sw-register";
+import { GoogleAnalytics } from "@/features/analytics/google-analytics";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
@@ -47,6 +48,7 @@ export default function RootLayout({
         {children}
         <ServiceWorkerRegister />
         <Analytics />
+        <GoogleAnalytics />
       </body>
     </html>
   );

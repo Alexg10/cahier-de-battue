@@ -30,5 +30,5 @@ export const LEGAL = {
     region: "Union européenne (Francfort, AWS eu-central-1)",
   },
   /** Date de dernière mise à jour des pages légales. */
-  miseAJour: "21 octobre 2026",
+  miseAJour: "27 octobre 2026",
 };
