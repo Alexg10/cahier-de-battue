@@ -37,9 +37,9 @@ export const GUIDES: Guide[] = [
     slug: "carnet-de-battue",
     court: "Le carnet de battue",
     titre: "Le carnet de battue : à quoi sert-il, que doit-il contenir ?",
-    metaTitre: "Carnet de battue : rôle, contenu et version numérique",
+    metaTitre: "Carnet de battue : contenu, modèle et version numérique",
     description:
-      "Ce que contient un carnet de battue (consignes, participants, signatures, prélèvements) et comment le tenir sur téléphone avec Cahier de battue.",
+      "Que doit contenir un carnet de battue ? Consignes, participants, signatures, prélèvements : le contenu type, un modèle à imprimer et la version numérique.",
     icon: BookOpen,
     intro:
       "Le carnet (ou cahier) de battue est le registre de chaque journée de chasse collective au grand gibier. Voici ce qu'on y note, et comment le tenir sans papier.",
@@ -69,7 +69,9 @@ export const GUIDES: Guide[] = [
               "Les consignes de sécurité rappelées au rond de rendez-vous.",
               "La liste des participants (postés, traqueurs, accompagnants, invités) avec leur signature.",
               "Pour chaque chasseur : permis de chasser, validation annuelle et assurance.",
-              "Le tableau de chasse : espèce, n° de bracelet, sexe, âge, poids et tireur.",
+              <>Le <A href="/guide/tableau-de-chasse">tableau de chasse</A> : espèce, n° de bracelet, sexe, âge, poids et tireur.</>,
+              <>Le <A href="/guide/partage-du-gibier">partage du gibier</A> entre tireurs, propriétaires et participants.</>,
+              <>Les <A href="/guide/cotisations">cotisations</A> réglées par chaque participant, si votre société les perçoit à la battue.</>,
             ]}
           />
         </Section>
@@ -82,7 +84,14 @@ export const GUIDES: Guide[] = [
             s&apos;exporte en Excel ou s&apos;imprime pour l&apos;archive.
           </P>
           <P>
-            Pour démarrer, suivez le guide{" "}
+            Vous préférez commencer sur papier ? Un{" "}
+            <A href="/modele-carnet-de-battue">
+              modèle de carnet de battue à imprimer
+            </A>{" "}
+            est disponible gratuitement.
+          </P>
+          <P>
+            Pour démarrer en numérique, suivez le guide{" "}
             <A href="/guide/creer-son-cahier">
               Créer le cahier de votre société
             </A>
@@ -141,7 +150,7 @@ export const GUIDES: Guide[] = [
               "Espèces chassables : chevreuil, cerf, sanglier, renard, lièvre… modifiables à volonté.",
               "Morceaux de la distribution : gigot, épaule, filet, côtes, abats… chacun avec un code court pour le récapitulatif.",
               "Espèces découpées en morceaux : par défaut chevreuil, cerf et sanglier ; les autres espèces se partagent entières.",
-              "Cotisations « chasse » et « chiens » : montant par battue.",
+              <>Cotisations « chasse » et « chiens » : montant par battue (voir <A href="/guide/cotisations">Les cotisations de battue</A>).</>,
               "Règles d'organisation et consignes de sécurité : affichées sur chaque battue, avant la signature.",
             ]}
           />
@@ -296,7 +305,12 @@ export const GUIDES: Guide[] = [
               },
               {
                 titre: "Cochez ses cotisations",
-                texte: "Cotisation « chasse » et/ou « chiens » réglée ce jour.",
+                texte: (
+                  <>
+                    Cotisation « chasse » et/ou « chiens » réglée ce jour, pour
+                    le <A href="/guide/cotisations">suivi des cotisations</A>.
+                  </>
+                ),
               },
               {
                 titre: "Il signe au doigt",
@@ -307,7 +321,8 @@ export const GUIDES: Guide[] = [
           />
           <P>
             Avec plus de 100 membres, réduisez la section pointage une fois
-            terminé pour passer directement au tableau de chasse.
+            terminé pour passer directement au{" "}
+            <A href="/guide/tableau-de-chasse">tableau de chasse</A>.
           </P>
         </Section>
         <Section titre="Ajouter un invité">
@@ -416,7 +431,10 @@ export const GUIDES: Guide[] = [
             Un tableau croise les bénéficiaires et les battues, avec une
             pastille de couleur par espèce (Sg sanglier, Ch chevreuil, Ce
             cerf…). Il s&apos;imprime ou s&apos;exporte en Excel pour vérifier
-            que le partage reste équitable sur la saison.
+            que le partage reste équitable sur la saison. Les animaux à partager
+            viennent du{" "}
+            <A href="/guide/tableau-de-chasse">tableau de chasse</A> de chaque
+            battue.
           </P>
         </Section>
       </>
@@ -459,6 +477,11 @@ export const GUIDES: Guide[] = [
             récapitulatif s&apos;imprime ou s&apos;exporte en Excel pour
             l&apos;assemblée générale.
           </P>
+          <Astuce>
+            Les cotisations se cochent pendant le{" "}
+            <A href="/guide/pointage-et-signatures">pointage</A>, au moment de
+            la signature de chaque participant.
+          </Astuce>
         </Section>
       </>
     ),
@@ -540,16 +563,17 @@ export const GUIDES: Guide[] = [
                 <strong>les propriétaires</strong> de la saison.
               </>,
               <>
-                <strong>Les cotisations</strong> : participants × battues, part
-                chasse et part chiens.
+                <strong>Les <A href="/guide/cotisations">cotisations</A></strong> :
+                participants × battues, part chasse et part chiens.
               </>,
               <>
-                <strong>Le partage du gibier</strong> : bénéficiaires × battues,
+                <strong>Le <A href="/guide/partage-du-gibier">partage du gibier</A></strong> :
+                bénéficiaires × battues,
                 avec la légende des morceaux et des espèces.
               </>,
               <>
                 <strong>Le récapitulatif de saison</strong> : participants,
-                battues et prélèvements dans un même classeur Excel.
+                battues et prélèvements du <A href="/guide/tableau-de-chasse">tableau de chasse</A> dans un même classeur Excel.
               </>,
             ]}
           />
