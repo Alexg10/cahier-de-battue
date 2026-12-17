@@ -22,6 +22,43 @@ export type Article = {
   sources: { label: string; href: string }[];
 };
 
+/** Tableau d'exemple (données fictives) des articles. */
+function TableauExemple({
+  entetes,
+  lignes,
+}: {
+  entetes: string[];
+  lignes: string[][];
+}) {
+  const cell = "border border-border px-2 py-1.5";
+  return (
+    <div className="overflow-x-auto">
+      <table className="w-full min-w-[560px] border-collapse text-left text-sm">
+        <thead>
+          <tr className="bg-card">
+            {entetes.map((h) => (
+              <th key={h} className={cell}>
+                {h}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody className="text-ink-soft">
+          {lignes.map((l) => (
+            <tr key={l[0] + l[1]}>
+              {l.map((c, i) => (
+                <td key={i} className={cell}>
+                  {c}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
 const SOURCES_COMMUNES = [
   {
     label:
@@ -202,6 +239,17 @@ export const ARTICLES: Article[] = [
             ]}
           />
           <P>
+            Besoin d&apos;un exemple ? Voyez une{" "}
+            <A href="/articles/exemple-feuille-de-battue-remplie">
+              feuille de battue remplie
+            </A>
+            , ou le détail de ce qu&apos;il faut noter sur{" "}
+            <A href="/articles/fiche-de-battue-que-noter">
+              une fiche de battue
+            </A>
+            .
+          </P>
+          <P>
             Pour rédiger le rappel des consignes, inspirez-vous de notre{" "}
             <A href="/articles/consignes-de-securite-battue">
               modèle de consignes de sécurité
@@ -330,6 +378,308 @@ export const ARTICLES: Article[] = [
       </>
     ),
     sources: SOURCES_COMMUNES,
+  },
+  {
+    slug: "exemple-feuille-de-battue-remplie",
+    court: "Exemple de feuille de battue remplie",
+    titre: "Exemple de feuille de battue remplie (données fictives)",
+    metaTitre: "Exemple de feuille de battue remplie",
+    description:
+      "Un exemple de feuille de battue remplie, ligne par ligne : informations du jour, pointage signé et tableau de chasse. Données fictives, à titre d'illustration.",
+    publieLe: "2026-12-17",
+    modifieLe: "2026-12-17",
+    lecture: 5,
+    intro:
+      "Une feuille de battue vierge, c'est simple. Remplie correctement, c'est mieux : voici un exemple complet, avec des données fictives, et les points qui comptent à chaque ligne.",
+    contenu: () => (
+      <>
+        <Section titre="Ce que montre cet exemple">
+          <P>
+            Les noms, numéros de permis et de bracelet ci-dessous sont inventés :
+            ils servent uniquement à montrer comment remplir chaque case. Pour
+            une feuille vierge, ouvrez notre{" "}
+            <A href="/articles/modele-carnet-de-battue">
+              feuille de battue à imprimer
+            </A>
+            .
+          </P>
+        </Section>
+
+        <Section titre="1. Les informations du jour">
+          <P>
+            C&apos;est l&apos;en-tête de la feuille : il situe la battue dans le
+            temps et dans l&apos;espace. Sans lui, la feuille n&apos;a plus de
+            valeur le jour où il faut la retrouver.
+          </P>
+          <Liste
+            items={[
+              "Société de chasse / ACCA : ACCA de Valbrune (fictive).",
+              "Territoire et secteur : bois des Ormes, secteur nord.",
+              "Date : samedi 15 novembre 2025, feuille n° 7 de la saison 2025-2026.",
+              "Heures : début à 9 h 30, fin à 12 h 45.",
+              "Espèces chassées : sanglier, chevreuil.",
+              "Responsable de battue : Jean Martin (fictif), président de l'ACCA.",
+            ]}
+          />
+          <P>
+            Précisez le numéro de feuille : il permet de retrouver une battue
+            précise et de vérifier qu&apos;aucune n&apos;a été oubliée dans la
+            saison.
+          </P>
+        </Section>
+
+        <Section titre="2. Le pointage signé">
+          <P>
+            Chaque participant est noté, avec son rôle, avant le départ et après
+            le rappel des consignes. Voici trois lignes d&apos;exemple :
+          </P>
+          <TableauExemple
+            entetes={[
+              "N°",
+              "Nom Prénom",
+              "N° permis",
+              "Validation",
+              "Assurance",
+              "Rôle",
+              "Signature",
+            ]}
+            lignes={[
+              ["1", "Durand Paul", "00-0000-0001", "2025-26", "Oui (contrat 4512)", "P", "signé"],
+              ["2", "Lambert Sophie", "00-0000-0002", "2025-26", "Oui (contrat 7788)", "T", "signé"],
+              ["3", "Petit Marc (invité de P. Durand)", "00-0000-0003", "2025-26", "Oui (contrat 3301)", "P", "signé"],
+            ]}
+          />
+          <Liste
+            items={[
+              <>
+                <strong>Rôle</strong> : P pour posté, T pour traqueur, A pour
+                accompagnant.
+              </>,
+              <>
+                <strong>Invité</strong> : on note le nom de son parrain, comme
+                pour Marc Petit ci-dessus.
+              </>,
+              <>
+                <strong>Signature</strong> : elle vaut reconnaissance des
+                consignes. Une ligne sans signature est une ligne à ne pas
+                laisser partir en battue.
+              </>,
+            ]}
+          />
+        </Section>
+
+        <Section titre="3. Le tableau de chasse">
+          <P>
+            Une ligne par animal prélevé, notée au fur et à mesure plutôt que le
+            soir de mémoire :
+          </P>
+          <TableauExemple
+            entetes={[
+              "Espèce",
+              "N° de bracelet",
+              "Sexe",
+              "Âge",
+              "Poids (kg)",
+              "Tireur",
+            ]}
+            lignes={[
+              ["Sanglier", "SG 0412", "Mâle", "Jeune", "62", "P. Durand"],
+              ["Chevreuil", "CH 0187", "Femelle", "Adulte", "21", "M. Petit"],
+            ]}
+          />
+          <P>
+            Le numéro de bracelet est la case la plus importante : il relie
+            l&apos;animal au plan de chasse. Vérifiez-le avant de signer la
+            feuille. Pour la suite (partage de la venaison, bilan), voir{" "}
+            <A href="/guide/tableau-de-chasse">le guide du tableau de chasse</A>.
+          </P>
+        </Section>
+
+        <Section titre="4. La signature du responsable">
+          <P>
+            En bas de feuille, le responsable signe après avoir vérifié que
+            tous les participants ont signé et que le tableau de chasse est
+            complet. C&apos;est ce qui rend la feuille exploitable : en cas de
+            contrôle ou de désaccord, elle montre qui était là, quelles
+            consignes avaient été rappelées et ce qui a été prélevé. Pour le
+            détail du pointage, voir{" "}
+            <A href="/guide/pointage-et-signatures">
+              le guide du pointage et des signatures
+            </A>
+            .
+          </P>
+        </Section>
+
+        <Section titre="Les erreurs à éviter en remplissant la feuille">
+          <Liste
+            items={[
+              "Écrire le numéro de bracelet de mémoire : relevez-le sur l'animal, au moment du prélèvement.",
+              "Laisser la case « tireur » vide : elle sert au partage du gibier et au suivi du plan de chasse.",
+              "Oublier de noter les participants arrivés en retard, ou partis avant la fin : l'heure d'arrivée compte autant que le nom.",
+              "Écrire au crayon de papier ou au stylo à encre qui coule : préférez un stylo à bille, même sous la pluie.",
+              "Ranger la feuille sans la relire : une minute de vérification évite de longues recherches en fin de saison.",
+            ]}
+          />
+          <P>
+            Une fois la feuille signée, rangez-la avec les autres de la saison :
+            c&apos;est elle qui servira de base au bilan, au partage de la
+            venaison et, le cas échéant, au compte rendu à la fédération.
+          </P>
+        </Section>
+
+        <Section titre="Remplir à la main, ou sur téléphone">
+          <P>
+            Sur papier, il faut recopier les permis et assurances de chaque
+            participant à chaque battue. Sur téléphone, les fiches sont saisies
+            une seule fois et la feuille se remplit en quelques gestes.
+          </P>
+          <BlocInscription emplacement="article-exemple-feuille" />
+        </Section>
+      </>
+    ),
+    sources: [
+      {
+        label: "Fédération nationale des chasseurs",
+        href: "https://www.chasseurdefrance.com",
+      },
+    ],
+  },
+  {
+    slug: "fiche-de-battue-que-noter",
+    court: "Fiche de battue : que noter ?",
+    titre: "Fiche de battue : que faut-il y noter ?",
+    metaTitre: "Fiche de battue : que faut-il y noter ?",
+    description:
+      "Que noter sur une fiche de battue : informations du jour, participants, consignes, signatures et tableau de chasse. La liste complète, point par point.",
+    publieLe: "2026-12-17",
+    modifieLe: "2026-12-17",
+    lecture: 5,
+    intro:
+      "Fiche de battue, feuille de battue, carnet de battue : le nom change, le but reste le même. Voici ce qu'il faut y noter, et pourquoi.",
+    contenu: () => (
+      <>
+        <Section titre="À quoi sert une fiche de battue ?">
+          <P>
+            Elle garde la trace d&apos;une journée de chasse collective : qui
+            était présent, quelles consignes ont été rappelées, ce qui a été
+            prélevé. Elle sert au responsable pour organiser et rendre compte, à
+            la société pour son bilan de fin de saison, et à chacun en cas de
+            contestation. Les exigences précises varient selon le schéma
+            départemental de gestion cynégétique : vérifiez celles de votre
+            département auprès de votre fédération.
+          </P>
+        </Section>
+
+        <Section titre="Ce qu'il faut noter, bloc par bloc">
+          <Etapes
+            items={[
+              {
+                titre: "Les informations du jour",
+                texte:
+                  "Société de chasse ou ACCA, territoire et secteur, date, heures de début et de fin, espèces chassées, numéro de la battue dans la saison.",
+              },
+              {
+                titre: "Le responsable de battue",
+                texte:
+                  "Son nom, et la délégation de pouvoir si ce n'est pas le président.",
+              },
+              {
+                titre: "Les participants",
+                texte:
+                  "Nom et prénom, numéro de permis, validation de la saison, assurance, rôle (posté, traqueur, accompagnant), et le parrain pour un invité.",
+              },
+              {
+                titre: "Les consignes de sécurité",
+                texte:
+                  "Le rappel fait au rond de rendez-vous, avec les éventuelles consignes particulières du jour (zone interdite au tir, signaux).",
+              },
+              {
+                titre: "Les signatures",
+                texte:
+                  "Celle de chaque participant, qui reconnaît avoir pris connaissance des consignes, puis celle du responsable en fin de battue.",
+              },
+              {
+                titre: "Le tableau de chasse",
+                texte:
+                  "Pour chaque animal : espèce, numéro de bracelet, sexe, âge, poids, tireur.",
+              },
+            ]}
+          />
+        </Section>
+
+        <Section titre="Quand la remplir ?">
+          <P>
+            La fiche se remplit en trois temps, et non d&apos;un seul jet à la
+            fin de la journée. Avant le départ, au rond de rendez-vous : les
+            informations du jour, le pointage et les signatures, une fois les
+            consignes rappelées. Pendant la battue : chaque prélèvement, noté
+            dès que l&apos;animal est au sol et son bracelet posé. À la fin :
+            la relecture par le responsable, qui vérifie que rien ne manque et
+            signe.
+          </P>
+          <P>
+            Ce découpage évite l&apos;erreur la plus courante, celle d&apos;un
+            tableau de chasse reconstitué au café, quand chacun a déjà oublié
+            qui a tiré quoi.
+          </P>
+        </Section>
+
+        <Section titre="Les erreurs fréquentes">
+          <Liste
+            items={[
+              "Oublier les heures de début et de fin, qui fixent le cadre de la battue.",
+              "Faire signer avant le rappel des consignes : la signature perd son sens.",
+              "Noter le tableau de chasse le soir, de mémoire : un bracelet inversé ou un poids manquant, et le bilan de saison ne tombe plus juste.",
+              "Laisser un invité sans parrain indiqué.",
+              "Perdre la feuille : sur papier, un carnet mouillé ou égaré, c'est une partie de la saison qui disparaît.",
+            ]}
+          />
+          <Astuce>
+            Pour voir à quoi ressemble une fiche bien remplie, consultez notre{" "}
+            <A href="/articles/exemple-feuille-de-battue-remplie">
+              exemple de feuille de battue remplie
+            </A>
+            .
+          </Astuce>
+        </Section>
+
+        <Section titre="Un modèle prêt à imprimer">
+          <P>
+            Toutes ces rubriques figurent sur notre{" "}
+            <A href="/articles/modele-carnet-de-battue">
+              feuille de battue à imprimer (modèle PDF gratuit)
+            </A>
+            , prévue pour une page par battue. Pour rédiger le rappel des
+            consignes, reportez-vous au{" "}
+            <A href="/articles/consignes-de-securite-battue">
+              modèle de consignes de sécurité
+            </A>
+            . Le rôle de celui qui signe en bout de chaîne est détaillé dans{" "}
+            <A href="/articles/role-du-responsable-de-battue">
+              Le responsable de battue
+            </A>
+            .
+          </P>
+        </Section>
+
+        <Section titre="Le faire sur téléphone">
+          <P>
+            Les mêmes rubriques existent dans l&apos;application, avec les
+            fiches des chasseurs saisies une seule fois et les signatures au
+            doigt. Voir le guide{" "}
+            <A href="/guide/carnet-de-battue">Le carnet de battue</A> et l&apos;aide{" "}
+            <A href="/guide/organiser-une-battue">Organiser une battue</A>.
+          </P>
+          <BlocInscription emplacement="article-fiche-de-battue" />
+        </Section>
+      </>
+    ),
+    sources: [
+      {
+        label: "Fédération nationale des chasseurs",
+        href: "https://www.chasseurdefrance.com",
+      },
+    ],
   },
 ];
 
