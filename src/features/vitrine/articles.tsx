@@ -158,38 +158,40 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: "modele-carnet-de-battue",
-    court: "Modèle de carnet de battue",
-    titre: "Modèle de carnet de battue gratuit à imprimer",
-    metaTitre: "Modèle de carnet de battue gratuit (PDF à imprimer)",
+    court: "Feuille de battue à imprimer",
+    titre: "Feuille de battue à imprimer (modèle PDF gratuit)",
+    metaTitre: "Feuille de battue à imprimer (PDF)",
     description:
-      "Un modèle de carnet de battue gratuit à imprimer ou enregistrer en PDF : informations du jour, consignes, pointage signé et tableau de chasse.",
+      "Feuille de battue gratuite à imprimer ou à enregistrer en PDF : informations du jour, consignes, pointage signé et tableau de chasse.",
     publieLe: "2026-10-21",
     modifieLe: "2026-10-21",
     lecture: 4,
     intro:
-      "Vous cherchez un carnet de battue prêt à remplir ? Voici un modèle gratuit, et ce qu'il doit contenir pour être complet.",
+      "Vous cherchez une feuille de battue prête à remplir, ou un carnet de battue en PDF ? Voici un modèle gratuit à imprimer, et ce qu'il doit contenir pour être complet.",
     contenu: () => (
       <>
         <Section titre="Télécharger le modèle">
           <P>
-            Le modèle tient sur une feuille par battue : informations du jour,
-            responsable, rappel des consignes, tableau de pointage à faire
-            signer et tableau de chasse.
+            La feuille de battue tient sur une page A4 par battue :
+            informations du jour, responsable, rappel des consignes, tableau de
+            pointage à faire signer et tableau de chasse. Imprimez-en une par
+            battue : elles forment votre carnet de battue sur la saison.
           </P>
           <div className="mt-1">
             <BoutonTelecharger href="/modele-carnet-de-battue">
-              Ouvrir le modèle de cahier de battue gratuit
+              Ouvrir la feuille de battue à imprimer (PDF)
             </BoutonTelecharger>
           </div>
           <P>
-            Le modèle s&apos;ouvre dans une page prête à imprimer : cliquez
-            ensuite sur « Imprimer / Enregistrer en PDF ».
+            La feuille s&apos;ouvre dans une page prête à imprimer : cliquez
+            ensuite sur « Imprimer / Enregistrer en PDF » pour obtenir le
+            fichier PDF.
           </P>
         </Section>
 
         <BlocInscription emplacement="article-modele" />
 
-        <Section titre="Ce que contient le modèle">
+        <Section titre="Ce que contient la fiche de battue">
           <Liste
             items={[
               "En-tête : société de chasse, territoire, saison, n° de battue.",
@@ -216,7 +218,7 @@ export const ARTICLES: Article[] = [
             et les cotisations finissent souvent sur une feuille à part.
           </P>
           <Astuce>
-            Cahier de battue reprend exactement ce modèle sur téléphone : fiches
+            Cahier de battue reprend exactement cette feuille sur téléphone : fiches
             des chasseurs saisies une fois, signature au doigt, tableau de
             chasse et partage du gibier, même sans réseau, puis export Excel en
             fin de saison. C&apos;est gratuit :{" "}

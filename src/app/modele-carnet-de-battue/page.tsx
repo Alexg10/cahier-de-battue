@@ -5,9 +5,9 @@ import { PrintButton } from "@/features/export/print-button";
 import { SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Modèle de carnet de battue à imprimer",
+  title: "Feuille de battue à imprimer (PDF)",
   description:
-    "Feuille de carnet de battue vierge à imprimer ou enregistrer en PDF : informations du jour, consignes, pointage signé et tableau de chasse.",
+    "Feuille de battue vierge à imprimer ou à enregistrer en PDF : informations du jour, consignes, pointage signé et tableau de chasse.",
   alternates: { canonical: "/modele-carnet-de-battue" },
   // L'article /articles/modele-carnet-de-battue est la page référencée.
   robots: { index: false, follow: true },
@@ -50,7 +50,9 @@ export default function ModeleCarnetDeBattuePage() {
       <BlocInscription emplacement="feuille-imprimable" className="mb-5" />
 
       <header className="mb-3 flex flex-wrap items-end justify-between gap-2 border-b-2 border-black pb-2">
-        <h1 className="text-xl font-bold uppercase">Carnet de battue</h1>
+        <h1 className="text-xl font-bold uppercase">
+          Feuille de battue — carnet de battue
+        </h1>
         <span className="text-xs">
           Feuille n° ______ · Saison ______ / ______
         </span>
