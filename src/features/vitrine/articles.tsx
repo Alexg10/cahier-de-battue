@@ -1,4 +1,4 @@
-import { A, Astuce, Etapes, Liste, P, Section } from "./content";
+import { A, Astuce, BoutonTelecharger, Etapes, Liste, P, Section } from "./content";
 
 /**
  * Articles du site : contenus de fond (sécurité, modèles, organisation) qui
@@ -176,11 +176,14 @@ export const ARTICLES: Article[] = [
             responsable, rappel des consignes, tableau de pointage à faire
             signer et tableau de chasse.
           </P>
+          <div className="mt-1">
+            <BoutonTelecharger href="/modele-carnet-de-battue">
+              Ouvrir le modèle de cahier de battue gratuit
+            </BoutonTelecharger>
+          </div>
           <P>
-            <A href="/modele-carnet-de-battue">
-              Ouvrir le modèle de carnet de battue
-            </A>{" "}
-            puis cliquez sur « Imprimer / Enregistrer en PDF ».
+            Le modèle s&apos;ouvre dans une page prête à imprimer : cliquez
+            ensuite sur « Imprimer / Enregistrer en PDF ».
           </P>
         </Section>
 

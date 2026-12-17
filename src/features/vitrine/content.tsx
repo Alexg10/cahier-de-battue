@@ -1,4 +1,4 @@
-import { ArrowRight, ChevronRight, Lightbulb } from "lucide-react";
+import { ArrowRight, ChevronRight, ExternalLink, Lightbulb } from "lucide-react";
 import Link from "next/link";
 import { SITE_URL } from "@/lib/site";
 import { cn } from "@/lib/utils";
@@ -191,5 +191,24 @@ export function AppelInscription() {
         <ArrowRight className="size-5" aria-hidden="true" />
       </Link>
     </div>
+  );
+}
+
+/** Bouton d'appel à l'action (téléchargement, ouverture d'un modèle). */
+export function BoutonTelecharger({
+  href,
+  children,
+}: {
+  href: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <Link
+      href={href}
+      className="inline-flex min-h-12 items-center gap-2.5 rounded-xl bg-primary px-6 text-base font-bold text-primary-foreground transition-colors hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+    >
+      <ExternalLink className="size-5" aria-hidden="true" />
+      {children}
+    </Link>
   );
 }
