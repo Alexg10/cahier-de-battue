@@ -37,9 +37,9 @@ export const GUIDES: Guide[] = [
     slug: "carnet-de-battue",
     court: "Le carnet de battue",
     titre: "Le carnet de battue : à quoi sert-il, que doit-il contenir ?",
-    metaTitre: "Carnet de battue : rôle, contenu et version numérique",
+    metaTitre: "Carnet de battue : contenu, modèle et version numérique",
     description:
-      "Ce que contient un carnet de battue (consignes, participants, signatures, prélèvements) et comment le tenir sur téléphone avec Cahier de battue.",
+      "Que doit contenir un carnet de battue ? Consignes, participants, signatures, prélèvements : le contenu type, un modèle à imprimer et la version numérique.",
     icon: BookOpen,
     intro:
       "Le carnet (ou cahier) de battue est le registre de chaque journée de chasse collective au grand gibier. Voici ce qu'on y note, et comment le tenir sans papier.",
