@@ -252,8 +252,10 @@ export function LandingPage() {
               <span className="text-primary">enfin dans la poche.</span>
             </h1>
             <p className="max-w-[560px] text-xl leading-normal text-ink-soft">
-              Participants, pointage signé au doigt, tableau de chasse, partage du gibier et
-              cotisations&nbsp;: votre carnet de battue papier devient une appli de chasse qui
+              Participants, pointage signé au doigt,{" "}
+              <Link href="/guide/tableau-de-chasse" className="underline underline-offset-4 hover:text-foreground">tableau de chasse</Link>,{" "}
+              <Link href="/guide/partage-du-gibier" className="underline underline-offset-4 hover:text-foreground">partage du gibier</Link> et{" "}
+              <Link href="/guide/cotisations" className="underline underline-offset-4 hover:text-foreground">cotisations</Link>&nbsp;: votre carnet de battue papier devient une appli de chasse qui
               fonctionne même sans réseau, au fond des bois.
             </p>
             <div className="flex flex-wrap gap-3">
@@ -460,7 +462,9 @@ export function LandingPage() {
               Le bilan de la saison de chasse est déjà fait.
             </h2>
             <p className="text-[19px] text-ink-soft">
-              Tableau de chasse, présences, cotisations, partage du gibier&nbsp;: tout est rangé au
+              <Link href="/guide/tableau-de-chasse" className="underline underline-offset-4 hover:text-foreground">Tableau de chasse</Link>, présences,{" "}
+              <Link href="/guide/cotisations" className="underline underline-offset-4 hover:text-foreground">cotisations</Link>,{" "}
+              <Link href="/guide/partage-du-gibier" className="underline underline-offset-4 hover:text-foreground">partage du gibier</Link>&nbsp;: tout est rangé au
               fil des battues. Exportez en Excel pour la fédération ou l&apos;assemblée générale, ou
               imprimez les feuilles pour l&apos;archive.
             </p>
