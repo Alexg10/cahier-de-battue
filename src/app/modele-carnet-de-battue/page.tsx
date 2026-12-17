@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { BlocInscription } from "@/features/vitrine/content";
 import { PrintButton } from "@/features/export/print-button";
 import { SITE_URL } from "@/lib/site";
 
@@ -43,6 +44,8 @@ export default function ModeleCarnetDeBattuePage() {
         </Link>
         <PrintButton />
       </div>
+
+      <BlocInscription emplacement="feuille-imprimable" className="mb-5" />
 
       <header className="mb-3 flex flex-wrap items-end justify-between gap-2 border-b-2 border-black pb-2">
         <h1 className="text-xl font-bold uppercase">Carnet de battue</h1>

@@ -1,4 +1,4 @@
-import { A, Astuce, BoutonTelecharger, Etapes, Liste, P, Section } from "./content";
+import { A, Astuce, BlocInscription, BoutonTelecharger, Etapes, Liste, P, Section } from "./content";
 
 /**
  * Articles du site : contenus de fond (sécurité, modèles, organisation) qui
@@ -186,6 +186,8 @@ export const ARTICLES: Article[] = [
             ensuite sur « Imprimer / Enregistrer en PDF ».
           </P>
         </Section>
+
+        <BlocInscription emplacement="article-modele" />
 
         <Section titre="Ce que contient le modèle">
           <Liste

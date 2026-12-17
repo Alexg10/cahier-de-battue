@@ -194,6 +194,42 @@ export function AppelInscription() {
   );
 }
 
+/**
+ * Bloc d'inscription court, pour les pages où l'on vient chercher un modèle
+ * à imprimer. `emplacement` alimente le suivi analytics (data-cta-emplacement).
+ * Masqué à l'impression.
+ */
+export function BlocInscription({
+  emplacement,
+  className,
+}: {
+  emplacement: string;
+  className?: string;
+}) {
+  return (
+    <aside
+      className={cn(
+        "flex flex-col items-start gap-4 rounded-2xl border-2 border-primary bg-accent p-6 text-accent-foreground print:hidden",
+        className,
+      )}
+    >
+      <p className="font-medium">
+        Plus besoin de remplir à la main. Pointage, signatures et tableau de
+        chasse sur votre téléphone, même sans réseau. Gratuit.
+      </p>
+      <Link
+        href="/inscription"
+        data-cta="inscription"
+        data-cta-emplacement={emplacement}
+        className={cn(ctaBlaze, "min-h-12 px-6")}
+      >
+        Essayer Cahier de battue
+        <ArrowRight className="size-5" aria-hidden="true" />
+      </Link>
+    </aside>
+  );
+}
+
 /** Bouton d'appel à l'action (téléchargement, ouverture d'un modèle). */
 export function BoutonTelecharger({
   href,
