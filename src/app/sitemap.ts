@@ -38,11 +38,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.7,
     })),
     {
-      url: `${SITE_URL}/modele-carnet-de-battue`,
-      changeFrequency: "yearly",
-      priority: 0.6,
-    },
-    {
       url: `${SITE_URL}/mentions-legales`,
       changeFrequency: "yearly",
       priority: 0.2,

@@ -9,6 +9,8 @@ export const metadata: Metadata = {
   description:
     "Feuille de carnet de battue vierge à imprimer ou enregistrer en PDF : informations du jour, consignes, pointage signé et tableau de chasse.",
   alternates: { canonical: "/modele-carnet-de-battue" },
+  // L'article /articles/modele-carnet-de-battue est la page référencée.
+  robots: { index: false, follow: true },
 };
 
 /** Lignes vides du pointage et du tableau de chasse. */
