@@ -1,0 +1,7 @@
+scripts:
+  setup: |
+    cp "$ORCA_ROOT_PATH/.env.local" "$ORCA_WORKTREE_PATH/.env.local"
+    pnpm install
+    pnpm dev
+  archive: |
+    pkill -f "$ORCA_WORKTREE_PATH/node_modules" || true
