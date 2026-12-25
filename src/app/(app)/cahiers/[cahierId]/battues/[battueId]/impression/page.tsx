@@ -63,8 +63,8 @@ function PresentsTable({
           <th className="py-1">Validation</th>
           <th className="py-1">Assurance</th>
           {showRole ? <th className="py-1">Rôle</th> : null}
-          {showChasse ? <th className="py-1">Chasse</th> : null}
-          {showChiens ? <th className="py-1">Chiens</th> : null}
+          {showChasse ? <th className="py-1 text-center">Chasse</th> : null}
+          {showChiens ? <th className="py-1 text-center">Chiens</th> : null}
           <th className="py-1">Signature</th>
         </tr>
       </thead>
@@ -104,10 +104,10 @@ function PresentsTable({
               </td>
               {showRole ? <td className="py-0.5">{ROLE_LABEL[p.role]}</td> : null}
               {showChasse ? (
-                <td className="py-0.5">{cotisation(p.cotisationChasse)}</td>
+                <td className="py-0.5 text-center">{cotisation(p.cotisationChasse)}</td>
               ) : null}
               {showChiens ? (
-                <td className="py-0.5">{cotisation(p.cotisationChiens)}</td>
+                <td className="py-0.5 text-center">{cotisation(p.cotisationChiens)}</td>
               ) : null}
               <td className="py-0.5">
                 <SignatureImg src={p.signature} />
