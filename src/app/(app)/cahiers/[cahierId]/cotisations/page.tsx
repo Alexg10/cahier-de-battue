@@ -6,7 +6,11 @@ import { Card } from "@/components/ui/card";
 import { Container } from "@/components/container";
 import { PageHeader } from "@/components/page-header";
 import { requireCahier } from "@/features/cahiers/guard";
-import { CotisationsTable } from "@/features/cotisations/cotisations-table";
+import {
+  CotisationsTable,
+  parseVue,
+} from "@/features/cotisations/cotisations-table";
+import { VueToggle } from "@/features/cotisations/vue-toggle";
 import { saisonCotisationsMatrix } from "@/features/cotisations/queries";
 import { formatEuro } from "@/lib/format";
 
@@ -14,10 +18,13 @@ export const metadata: Metadata = { title: "Cotisations" };
 
 export default async function CotisationsPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ cahierId: string }>;
+  searchParams: Promise<{ vue?: string | string[] }>;
 }) {
   const { cahierId } = await params;
+  const vue = parseVue((await searchParams).vue);
   await requireCahier(cahierId);
   const data = await saisonCotisationsMatrix(cahierId);
 
@@ -32,7 +39,11 @@ export default async function CotisationsPage({
         <div className="grid grid-cols-2 gap-2">
           <Button
             variant="secondary"
-            render={<Link href={`/cahiers/${cahierId}/cotisations/impression`} />}
+            render={
+              <Link
+                href={`/cahiers/${cahierId}/cotisations/impression${vue === "tout" ? "" : `?vue=${vue}`}`}
+              />
+            }
           >
             <Printer />
             PDF
@@ -46,6 +57,8 @@ export default async function CotisationsPage({
           </Button>
         </div>
 
+        <VueToggle basePath={`/cahiers/${cahierId}/cotisations`} vue={vue} />
+
         <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
           <p className="text-muted-foreground">
             Chasse {formatEuro(data.montantChasse)} · Chiens{" "}
@@ -57,7 +70,7 @@ export default async function CotisationsPage({
         </div>
 
         <Card className="overflow-x-auto px-0 py-2">
-          <CotisationsTable data={data} />
+          <CotisationsTable data={data} vue={vue} />
         </Card>
 
         <p className="flex flex-wrap items-center gap-x-1 text-xs text-muted-foreground">

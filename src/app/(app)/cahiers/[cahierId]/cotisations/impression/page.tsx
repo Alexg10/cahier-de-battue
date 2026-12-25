@@ -3,7 +3,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { requireCahier } from "@/features/cahiers/guard";
-import { CotisationsTable } from "@/features/cotisations/cotisations-table";
+import {
+  CotisationsTable,
+  parseVue,
+} from "@/features/cotisations/cotisations-table";
 import { saisonCotisationsMatrix } from "@/features/cotisations/queries";
 import { PrintButton } from "@/features/export/print-button";
 import { formatEuro } from "@/lib/format";
@@ -12,10 +15,13 @@ export const metadata: Metadata = { title: "Cotisations — impression" };
 
 export default async function CotisationsImpressionPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ cahierId: string }>;
+  searchParams: Promise<{ vue?: string | string[] }>;
 }) {
   const { cahierId } = await params;
+  const vue = parseVue((await searchParams).vue);
   const { cahier } = await requireCahier(cahierId);
   const data = await saisonCotisationsMatrix(cahierId);
 
@@ -26,7 +32,7 @@ export default async function CotisationsImpressionPage({
 
       <div className="mb-4 flex items-center justify-between gap-3 print:hidden">
         <Link
-          href={`/cahiers/${cahierId}/cotisations`}
+          href={`/cahiers/${cahierId}/cotisations${vue === "tout" ? "" : `?vue=${vue}`}`}
           className="text-sm font-semibold text-primary hover:underline"
         >
           ← Retour
@@ -59,7 +65,7 @@ export default async function CotisationsImpressionPage({
       </header>
 
       <div className="overflow-x-auto">
-        <CotisationsTable data={data} print />
+        <CotisationsTable data={data} print vue={vue} />
       </div>
     </div>
   );

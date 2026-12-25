@@ -9,6 +9,12 @@ const SOUS_COLONNES = [
   { key: "chiens", label: "Chiens", Icon: Dog },
 ] as const;
 
+export type VueCotisations = "tout" | "chasse" | "chiens";
+
+export function parseVue(v: string | string[] | undefined): VueCotisations {
+  return v === "chasse" || v === "chiens" ? v : "tout";
+}
+
 /** Contenu d'une sous-case : montant si versé, ✓ si versé sans montant, X sinon. */
 function cellLabel(verse: boolean, montant: number) {
   if (!verse) return "X";
@@ -23,10 +29,14 @@ function cellLabel(verse: boolean, montant: number) {
 export function CotisationsTable({
   data,
   print = false,
+  vue = "tout",
 }: {
   data: CotisationsMatrix;
   print?: boolean;
+  vue?: VueCotisations;
 }) {
+  const colonnes = SOUS_COLONNES.filter((c) => vue === "tout" || c.key === vue);
+  const nbCol = colonnes.length;
   const border = print ? "border-gray-300" : "border-border";
   // Colonne des noms figée au scroll horizontal : fond opaque pour masquer
   // les cases qui défilent dessous.
@@ -36,6 +46,17 @@ export function CotisationsTable({
     border,
   );
   const montants = { chasse: data.montantChasse, chiens: data.montantChiens };
+  const totalLigne = (cells: CotisationsMatrix["lignes"][number]["cells"]) =>
+    data.battues.reduce(
+      (sum, b) =>
+        sum +
+        colonnes.reduce(
+          (s, { key }) => s + (cells[b.id][key] ? montants[key] : 0),
+          0,
+        ),
+      0,
+    );
+  const totalGeneral = data.lignes.reduce((s, l) => s + totalLigne(l.cells), 0);
 
   // Totaux par battue et par type de cotisation (ligne de pied).
   const totaux: Record<string, { chasse: number; chiens: number }> = {};
@@ -63,7 +84,7 @@ export function CotisationsTable({
           {data.battues.map((b) => (
             <th
               key={b.id}
-              colSpan={2}
+              colSpan={nbCol}
               className={cn("border-l px-2 py-1 text-center whitespace-nowrap", border)}
             >
               n° {refBattue(b.numero, data.saison)}
@@ -75,7 +96,7 @@ export function CotisationsTable({
         </tr>
         <tr className={cn("border-b", print ? "border-black" : border)}>
           {data.battues.map((b) =>
-            SOUS_COLONNES.map(({ key, label, Icon }, i) => (
+            colonnes.map(({ key, label, Icon }, i) => (
               <th
                 key={`${b.id}-${key}`}
                 className={cn("px-2 pb-1", i === 0 && cn("border-l", border))}
@@ -89,7 +110,7 @@ export function CotisationsTable({
       <tbody>
         {data.lignes.length === 0 ? (
           <tr>
-            <td colSpan={data.battues.length * 2 + 2} className="py-2 text-gray-500">
+            <td colSpan={data.battues.length * nbCol + 2} className="py-2 text-gray-500">
               Aucun participant.
             </td>
           </tr>
@@ -101,7 +122,7 @@ export function CotisationsTable({
               </td>
               {data.battues.map((b) => {
                 const cell = l.cells[b.id];
-                return SOUS_COLONNES.map(({ key }, i) => (
+                return colonnes.map(({ key }, i) => (
                   <td
                     key={`${b.id}-${key}`}
                     className={cn(
@@ -115,7 +136,7 @@ export function CotisationsTable({
                 ));
               })}
               <td className="px-3 py-1.5 text-right font-semibold whitespace-nowrap">
-                {formatEuro(l.total)}
+                {formatEuro(totalLigne(l.cells))}
               </td>
             </tr>
           ))
@@ -125,7 +146,7 @@ export function CotisationsTable({
         <tr className={cn("border-t-2 font-bold", print ? "border-black" : border)}>
           <td className={cn(sticky, "py-1.5")}>Total récolté</td>
           {data.battues.map((b) =>
-            SOUS_COLONNES.map(({ key }, i) => (
+            colonnes.map(({ key }, i) => (
               <td
                 key={`${b.id}-${key}`}
                 className={cn(
@@ -138,7 +159,7 @@ export function CotisationsTable({
             )),
           )}
           <td className="px-3 py-1.5 text-right whitespace-nowrap">
-            {formatEuro(data.totalGeneral)}
+            {formatEuro(totalGeneral)}
           </td>
         </tr>
       </tfoot>
