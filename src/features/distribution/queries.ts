@@ -259,3 +259,28 @@ export async function saisonDistributionMatrix(
     especes: legendeEspeces(especesVues),
   };
 }
+
+/** Matrice de distribution restreinte à une seule battue (impression de la battue). */
+export async function battueDistributionMatrix(
+  cahierId: string,
+  battueId: string,
+): Promise<DistributionMatrix> {
+  const data = await saisonDistributionMatrix(cahierId);
+  const lignes = data.lignes
+    .map((l) => {
+      const parts = l.cells[battueId] ?? [];
+      return { ...l, cells: { [battueId]: parts }, total: parts.length };
+    })
+    .filter((l) => l.total > 0);
+  const especesVues = new Set(
+    lignes.flatMap((l) => l.cells[battueId].flatMap((p) => p.espece ?? [])),
+  );
+  return {
+    ...data,
+    battues: data.battues.filter((b) => b.id === battueId),
+    lignes,
+    totalParBattue: { [battueId]: lignes.reduce((s, l) => s + l.total, 0) },
+    totalGeneral: lignes.reduce((s, l) => s + l.total, 0),
+    especes: data.especes.filter((e) => especesVues.has(e.nom)),
+  };
+}
