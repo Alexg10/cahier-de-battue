@@ -1,6 +1,6 @@
 "use client";
 
-import { X } from "lucide-react";
+import { ChevronDown, X } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Select } from "@/components/ui/select";
 import { cn } from "@/lib/utils";
@@ -265,14 +265,17 @@ export function OfflineDistribution({
         </p>
       ) : (
         sections.map((sec) => (
-          <section key={sec.titre} className="flex flex-col gap-2">
-            <h4 className="text-sm font-bold uppercase tracking-wide text-muted-foreground">
-              {sec.titre} ({sec.rows.length})
-            </h4>
-            <ul className="flex flex-col gap-2">
+          <details key={sec.titre} open className="group flex flex-col gap-2">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-2 text-sm font-bold uppercase tracking-wide text-muted-foreground [&::-webkit-details-marker]:hidden">
+              <span>
+                {sec.titre} ({sec.rows.length})
+              </span>
+              <ChevronDown className="size-4 transition-transform group-not-open:-rotate-90" />
+            </summary>
+            <ul className="mt-2 flex flex-col gap-2">
               {sec.rows.map(renderRecipient)}
             </ul>
-          </section>
+          </details>
         ))
       )}
     </div>

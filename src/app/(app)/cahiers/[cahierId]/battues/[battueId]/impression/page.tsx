@@ -6,6 +6,11 @@ import { Button } from "@/components/ui/button";
 import { getBattue } from "@/features/battues/queries";
 import { requireCahier } from "@/features/cahiers/guard";
 import { getBureau } from "@/features/participants/queries";
+import {
+  DistributionTable,
+  PastilleEspece,
+} from "@/features/distribution/distribution-table";
+import { battueDistributionMatrix } from "@/features/distribution/queries";
 import { listInvites } from "@/features/invites/queries";
 import { listPointagesDetailed } from "@/features/pointages/queries";
 import { listPrelevements } from "@/features/prelevements/queries";
@@ -131,11 +136,12 @@ export default async function ImpressionPage({
   if (!detail) notFound();
   const { battue } = detail;
 
-  const [pointages, invitesRows, prelevements, bureau] = await Promise.all([
+  const [pointages, invitesRows, prelevements, bureau, distribution] = await Promise.all([
     listPointagesDetailed(battueId),
     listInvites(battueId),
     listPrelevements(battueId),
     getBureau(cahierId),
+    battueDistributionMatrix(cahierId, battueId),
   ]);
 
   const cotChasse = Number(cahier.cotisationChasse);
@@ -301,7 +307,7 @@ export default async function ImpressionPage({
         ) : null}
       </section>
 
-      <section className="break-inside-avoid">
+      <section className="mb-5 break-inside-avoid">
         <h3 className="mb-1 font-bold">
           Tableau de chasse ({prelevements.length})
         </h3>
@@ -339,6 +345,34 @@ export default async function ImpressionPage({
             )}
           </tbody>
         </table>
+      </section>
+
+      <section className="break-inside-avoid">
+        <h3 className="mb-1 font-bold break-after-avoid">
+          Répartition de la viande ({distribution.totalGeneral})
+        </h3>
+        {distribution.morceaux.length > 0 ? (
+          <p className="mb-1 text-xs text-gray-600">
+            Légende :{" "}
+            {distribution.morceaux.map((m, i) => (
+              <span key={m.code}>
+                {i > 0 ? " · " : ""}
+                {m.code} = {m.label}
+              </span>
+            ))}
+            {distribution.especes.length > 0 ? (
+              <span className="ml-2 inline-flex flex-wrap items-center gap-x-3 gap-y-1">
+                {distribution.especes.map((e) => (
+                  <span key={e.nom} className="inline-flex items-center gap-1">
+                    <PastilleEspece espece={e} />
+                    {e.nom}
+                  </span>
+                ))}
+              </span>
+            ) : null}
+          </p>
+        ) : null}
+        <DistributionTable data={distribution} print />
       </section>
     </div>
   );
