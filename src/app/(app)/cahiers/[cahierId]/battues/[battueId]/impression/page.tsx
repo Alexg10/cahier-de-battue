@@ -35,7 +35,7 @@ const ROLE_LABEL: Record<string, string> = {
 function SignatureImg({ src }: { src: string | null }) {
   if (!src) return <span className="text-gray-400">—</span>;
   // eslint-disable-next-line @next/next/no-img-element
-  return <img src={src} alt="signature" className="h-10 object-contain" />;
+  return <img src={src} alt="signature" className="h-8 object-contain" />;
 }
 
 /** Tableau de pointage (participants ou traqueurs), invités repérés par un libellé. */
@@ -81,7 +81,7 @@ function PresentsTable({
               key={p.key}
               className="break-inside-avoid border-b border-gray-300"
             >
-              <td className="py-1">
+              <td className="py-0.5">
                 {p.nom.toUpperCase()} {p.prenom}
                 {p.invitePar !== null ? (
                   <span className="mt-0.5 block text-[10px] text-gray-600">
@@ -92,24 +92,24 @@ function PresentsTable({
                   </span>
                 ) : null}
               </td>
-              <td className="py-1 pr-4 whitespace-nowrap">
+              <td className="py-0.5 pr-4 whitespace-nowrap">
                 {p.telephone ?? "—"}
               </td>
-              <td className="py-1">{p.numPermis ?? "—"}</td>
-              <td className="py-1">{p.numValidation ?? "—"}</td>
-              <td className="py-1">
+              <td className="py-0.5">{p.numPermis ?? "—"}</td>
+              <td className="py-0.5">{p.numValidation ?? "—"}</td>
+              <td className="py-0.5">
                 {p.nomAssurance || p.numAssurance
                   ? [p.nomAssurance, p.numAssurance].filter(Boolean).join(" · ")
                   : "—"}
               </td>
-              {showRole ? <td className="py-1">{ROLE_LABEL[p.role]}</td> : null}
+              {showRole ? <td className="py-0.5">{ROLE_LABEL[p.role]}</td> : null}
               {showChasse ? (
-                <td className="py-1">{cotisation(p.cotisationChasse)}</td>
+                <td className="py-0.5">{cotisation(p.cotisationChasse)}</td>
               ) : null}
               {showChiens ? (
-                <td className="py-1">{cotisation(p.cotisationChiens)}</td>
+                <td className="py-0.5">{cotisation(p.cotisationChiens)}</td>
               ) : null}
-              <td className="py-1">
+              <td className="py-0.5">
                 <SignatureImg src={p.signature} />
               </td>
             </tr>
