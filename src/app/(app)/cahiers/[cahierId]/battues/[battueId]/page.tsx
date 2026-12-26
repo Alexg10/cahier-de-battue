@@ -11,6 +11,7 @@ import { getBattue } from "@/features/battues/queries";
 import { requireCahier } from "@/features/cahiers/guard";
 import { getBureau } from "@/features/participants/queries";
 import { BattueDayClient } from "@/features/offline/battue-day";
+import { ParticipantsRecap } from "@/features/offline/participants-recap";
 import { battueSnapshot } from "@/features/offline/snapshot";
 import { formatDateLong, formatPlage, refBattue } from "@/lib/format";
 
@@ -87,6 +88,13 @@ export default async function BattueDetailPage({
                 <span> (président)</span>
               ) : null}
             </p>
+            <ParticipantsRecap
+              battueId={battueId}
+              initialRoles={[
+                ...snapshot.pointages,
+                ...snapshot.inviteParticipations,
+              ].map((p) => p.role)}
+            />
             {battue.especesJour.length > 0 ? (
               <div className="mt-1 flex flex-wrap gap-1">
                 {battue.especesJour.map((e) => (
