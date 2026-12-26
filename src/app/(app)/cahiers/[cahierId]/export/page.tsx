@@ -89,7 +89,7 @@ export default async function ExportPage({
                 }
               >
                 <Printer />
-                PDF
+                Imprimable (PDF)
               </Button>
               <Button
                 variant="secondary"

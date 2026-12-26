@@ -51,7 +51,7 @@ export default async function ProprietairesPage({
                   }
                 >
                   <Printer />
-                  PDF
+                  Imprimable (PDF)
                 </Button>
                 <Button
                   variant="secondary"

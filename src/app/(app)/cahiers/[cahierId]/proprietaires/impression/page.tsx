@@ -3,7 +3,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { requireCahier } from "@/features/cahiers/guard";
-import { listProprietaires } from "@/features/proprietaires/queries";
+import {
+  listProprietaires,
+  separerProprietaires,
+} from "@/features/proprietaires/queries";
 import { PrintButton } from "@/features/export/print-button";
 
 export const metadata: Metadata = { title: "Propriétaires — impression" };
@@ -16,6 +19,7 @@ export default async function ProprietairesImpressionPage({
   const { cahierId } = await params;
   const { cahier } = await requireCahier(cahierId);
   const proprietaires = await listProprietaires(cahierId);
+  const { nonChasseurs, chasseurs } = separerProprietaires(proprietaires);
 
   return (
     <div className="mx-auto w-full max-w-3xl bg-white px-5 py-6 text-black print:max-w-none print:px-0">
@@ -50,32 +54,42 @@ export default async function ProprietairesImpressionPage({
         </p>
       </header>
 
-      <table className="w-full border-collapse text-sm">
-        <thead>
-          <tr className="border-b border-black text-left">
-            <th className="py-1">Nom</th>
-            <th className="py-1">Prénom</th>
-            <th className="py-1">Téléphone</th>
-          </tr>
-        </thead>
-        <tbody>
-          {proprietaires.length === 0 ? (
-            <tr>
-              <td colSpan={3} className="py-2 text-gray-500">
-                Aucun propriétaire.
-              </td>
-            </tr>
-          ) : (
-            proprietaires.map((p) => (
-              <tr key={p.id} className="border-b border-gray-300">
-                <td className="py-1">{p.nom.toUpperCase()}</td>
-                <td className="py-1">{p.prenom}</td>
-                <td className="py-1">{p.telephone ?? "—"}</td>
-              </tr>
-            ))
-          )}
-        </tbody>
-      </table>
+      {proprietaires.length === 0 ? (
+        <p className="py-2 text-sm text-gray-500">Aucun propriétaire.</p>
+      ) : (
+        <div className="space-y-6">
+          {[
+            { titre: "Propriétaires non chasseurs", lignes: nonChasseurs },
+            { titre: "Propriétaires chasseurs", lignes: chasseurs },
+          ]
+            .filter((bloc) => bloc.lignes.length > 0)
+            .map((bloc) => (
+              <section key={bloc.titre} className="break-inside-avoid">
+                <h2 className="mb-1 text-base font-bold">
+                  {bloc.titre} ({bloc.lignes.length})
+                </h2>
+                <table className="w-full border-collapse text-sm">
+                  <thead>
+                    <tr className="border-b border-black text-left">
+                      <th className="py-1">Nom</th>
+                      <th className="py-1">Prénom</th>
+                      <th className="py-1">Téléphone</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {bloc.lignes.map((p) => (
+                      <tr key={p.id} className="border-b border-gray-300">
+                        <td className="py-1">{p.nom.toUpperCase()}</td>
+                        <td className="py-1">{p.prenom}</td>
+                        <td className="py-1">{p.telephone ?? "—"}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </section>
+            ))}
+        </div>
+      )}
     </div>
   );
 }

@@ -3,6 +3,7 @@ import ExcelJS from "exceljs";
 import type { CotisationsMatrix } from "@/features/cotisations/queries";
 import type { DistributionMatrix } from "@/features/distribution/queries";
 import { formatPartsTexte } from "@/features/distribution/especes";
+import { separerProprietaires } from "@/features/proprietaires/queries";
 import type { Present } from "./battue-presents";
 import {
   formatDateLong,
@@ -161,7 +162,12 @@ export async function buildParticipantsWorkbook(
 /** Classeur de la liste des propriétaires fonciers. */
 export async function buildProprietairesWorkbook(
   cahier: CahierInfo,
-  proprietaires: { nom: string; prenom: string; telephone: string | null }[],
+  proprietaires: {
+    nom: string;
+    prenom: string;
+    telephone: string | null;
+    estChasseur: boolean;
+  }[],
 ) {
   const wb = new ExcelJS.Workbook();
   wb.creator = "Cahier de battue";
@@ -172,9 +178,22 @@ export async function buildProprietairesWorkbook(
     { header: "Téléphone", key: "tel", width: 18 },
   ];
   styleHeader(sheet.getRow(1));
-  for (const p of proprietaires) {
-    sheet.addRow({ nom: p.nom, prenom: p.prenom, tel: p.telephone ?? "" });
-  }
+
+  // Deux blocs : non-chasseurs d'abord, puis chasseurs.
+  const { nonChasseurs, chasseurs } = separerProprietaires(proprietaires);
+  const blocs = [
+    { titre: "Propriétaires non chasseurs", lignes: nonChasseurs },
+    { titre: "Propriétaires chasseurs", lignes: chasseurs },
+  ].filter((b) => b.lignes.length > 0);
+
+  blocs.forEach((bloc, i) => {
+    if (i > 0) sheet.addRow({});
+    const titre = sheet.addRow({ nom: `${bloc.titre} (${bloc.lignes.length})` });
+    styleHeader(titre);
+    for (const p of bloc.lignes) {
+      sheet.addRow({ nom: p.nom, prenom: p.prenom, tel: p.telephone ?? "" });
+    }
+  });
   return Buffer.from(await wb.xlsx.writeBuffer());
 }
 
