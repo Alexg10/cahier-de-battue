@@ -26,7 +26,14 @@ import type {
 
 type RecipientType = "PARTICIPANT" | "PROPRIETAIRE" | "INVITE";
 
-/** Libellé du type d'un participant bénéficiaire. */
+/** Libellé du poste occupé pendant la battue (choisi au pointage). */
+const ROLE_BADGE = {
+  POSTE: "Posté",
+  TRAQUEUR: "Traqueur",
+  ACCOMPAGNANT: "Accompagnant",
+} as const;
+
+/** Libellé du type général, pour un bénéficiaire absent de la battue. */
 const PARTICIPANT_TYPE_BADGE: Record<string, string> = {
   CHASSEUR: "Chasseur",
   TRAQUEUR: "Traqueur",
@@ -65,7 +72,9 @@ export function OfflineDistribution({
     morceaux.find((m) => m.code === code)?.label ?? code;
 
   // Bénéficiaires = chasseurs présents + propriétaires + invités du jour.
-  const signedIds = new Set(pointages.map((p) => p.participantId));
+  const roleByParticipant = new Map(
+    pointages.map((p) => [p.participantId, p.role]),
+  );
   // Chasseurs qui sont aussi propriétaires fonciers : toujours bénéficiaires
   // (même absents), et représentés une seule fois par leur fiche participant.
   const landownerIds = new Set(
@@ -91,14 +100,19 @@ export function OfflineDistribution({
     badge: string;
   }[] = [
     ...participants
-      .filter((p) => signedIds.has(p.id) || landownerIds.has(p.id))
-      .map((p) => ({
-        type: "PARTICIPANT" as const,
-        id: p.id,
-        nom: p.nom,
-        prenom: p.prenom,
-        badge: PARTICIPANT_TYPE_BADGE[p.type] ?? "Chasseur",
-      })),
+      .filter((p) => roleByParticipant.has(p.id) || landownerIds.has(p.id))
+      .map((p) => {
+        const role = roleByParticipant.get(p.id);
+        return {
+          type: "PARTICIPANT" as const,
+          id: p.id,
+          nom: p.nom,
+          prenom: p.prenom,
+          badge: role
+            ? ROLE_BADGE[role]
+            : (PARTICIPANT_TYPE_BADGE[p.type] ?? "Chasseur"),
+        };
+      }),
     // Seuls les propriétaires « seuls » (non liés à un chasseur) ont une ligne.
     ...proprietaires
       .filter((p) => !p.participantId)
